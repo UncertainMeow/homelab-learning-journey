@@ -1,0 +1,28 @@
+# Audiobookshelf data and books
+audiobookshelf-setup/data/
+audiobookshelf-setup/audiobooks/
+audiobookshelf-setup/podcasts/
+audiobookshelf-setup/filebrowser/
+
+# Docker volumes and logs
+*.log
+docker-compose.override.yml
+
+# Local environment files
+.env
+.env.local
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# Editor files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Temporary files
+tmp/
+temp/

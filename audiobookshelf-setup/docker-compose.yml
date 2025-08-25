@@ -1,0 +1,32 @@
+version: '3.8'
+
+services:
+  audiobookshelf:
+    image: ghcr.io/advplyr/audiobookshelf:latest
+    container_name: audiobookshelf
+    ports:
+      - "13378:80"  # Access at http://localhost:13378
+    environment:
+      - AUDIOBOOKSHELF_UID=1000
+      - AUDIOBOOKSHELF_GID=1000
+    volumes:
+      - ./data/config:/config
+      - ./data/metadata:/metadata
+      - ./audiobooks:/audiobooks
+      - ./podcasts:/podcasts
+    restart: unless-stopped
+    
+  # Optional: File browser for easy audiobook uploads
+  filebrowser:
+    image: filebrowser/filebrowser:latest
+    container_name: filebrowser
+    ports:
+      - "8080:80"  # Access at http://localhost:8080
+    volumes:
+      - ./audiobooks:/srv/audiobooks
+      - ./podcasts:/srv/podcasts
+      - ./filebrowser/database.db:/database.db
+      - ./filebrowser/filebrowser.json:/.filebrowser.json
+    restart: unless-stopped
+    command: 
+      - --noauth  # No password required for local use
